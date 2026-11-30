@@ -7,7 +7,7 @@ window.addEventListener('load', () => {
 });
 
 /* ============ 打字机效果 ============ */
-const typedTexts = ['前端开发学习者', 'Web 技术探索者', '工程实践践行者'];
+const typedTexts = ['前端开发学习者', 'Web 技术探索者', '工程实践践行者', '持续学习的在校生'];
 let textIndex = 0, charIndex = 0, isDeleting = false;
 const typingEl = document.getElementById('typing');
 function typeEffect() {
