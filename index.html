@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>付宇航 // PORTFOLIO_SYS</title>
+  <meta name="description" content="付宇航的个人网站，计算机科学与技术专业，四川传媒学院智慧广电学院。">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <!-- 加载动画 -->
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">SYS<span>_</span>LOAD</div>
+      <div class="loader-bar"><span></span></div>
+      <div class="loader-text">INITIALIZING PORTFOLIO SYSTEM...</div>
+    </div>
+  </div>
+
+  <!-- 动态背景 -->
+  <div class="bg-wrap">
+    <canvas id="particles"></canvas>
+    <div class="bg-grid"></div>
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+    <div class="bg-orb orb-3"></div>
+  </div>
+  <div class="scanlines"></div>
+  <div class="cursor-glow" id="cursorGlow"></div>
+
+  <!-- 顶部系统状态栏 -->
+  <div class="sysbar">
+    <div class="container sysbar-inner">
+      <div class="sysbar-left">
+        <span class="status-dot"></span>
+        <span>SYSTEM ONLINE</span>
+        <span class="sys-sep">//</span>
+        <span class="mono">ID: SCU-2026116040048</span>
+      </div>
+      <div class="sysbar-right mono">
+        <span>LAT 30.57°N</span>
+        <span class="sys-sep">/</span>
+        <span id="clock">00:00:00</span>
+        <span class="sys-sep">/</span>
+        <span>v2.0.26</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 导航 -->
+  <header class="site-header" id="header">
+    <div class="container header-inner">
+      <a class="logo" href="#home"><span class="logo-mark">▣</span> FU<span>.</span>YUHANG <span class="logo-sub">/ PORTFOLIO</span></a>
+      <nav class="nav" id="nav">
+        <a href="#home"><i>01</i>首页</a>
+        <a href="#about"><i>02</i>关于</a>
+        <a href="#skills"><i>03</i>技能</a>
+        <a href="#experience"><i>04</i>经历</a>
+        <a href="#contact"><i>05</i>联系</a>
+      </nav>
+      <button class="nav-toggle" id="navToggle" aria-label="展开菜单">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 侧边装饰 -->
+  <div class="side-deco" aria-hidden="true">
+    <span class="side-line"></span>
+    <span class="side-text mono">SCROLL_TO_EXPLORE</span>
+  </div>
+
+  <main>
+    <!-- 首页 -->
+    <section id="home" class="hero">
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <div class="terminal-line reveal mono">
+            <span class="prompt">&gt;_</span> whoami
+            <span class="terminal-output">付宇航</span>
+          </div>
+          <div class="badge reveal mono"><span class="badge-dot"></span> SYSTEM_READY // 欢迎来到我的个人空间</div>
+          <h1 class="reveal">
+            <span class="h1-label mono">// PROFILE_01</span>
+            你好，我是<br><span class="glitch" data-text="付宇航">付宇航</span><span class="hero-dot">.</span>
+          </h1>
+          <div class="hero-role reveal mono">
+            <span class="prompt">&gt;</span> <span class="typing" id="typing"></span><span class="cursor"></span>
+          </div>
+          <p class="hero-desc reveal">四川传媒学院 · 智慧广电学院<br>计算机科学与技术专业，热爱前端开发与工程实践。</p>
+          <div class="hero-actions reveal">
+            <a class="btn btn-primary" href="#about">[ 了解我 ] <span class="btn-arrow">→</span></a>
+            <a class="btn btn-outline" href="#contact">[ 联系我 ]</a>
+          </div>
+          <div class="hero-social reveal">
+            <a href="mailto:fuyuhang@example.com" aria-label="邮箱">✉</a>
+            <a href="https://github.com/fuyuhang" target="_blank" rel="noopener" aria-label="GitHub">⌘</a>
+            <span class="hero-social-line"></span>
+            <span class="hero-social-text mono">ID: 2026116040048</span>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <!-- HUD 角标框 -->
+          <div class="hud-frame">
+            <span class="hud-corner tl"></span><span class="hud-corner tr"></span>
+            <span class="hud-corner bl"></span><span class="hud-corner br"></span>
+          </div>
+          <div class="avatar-ring ring-1"></div>
+          <div class="avatar-ring ring-2"></div>
+          <div class="avatar-glow"></div>
+          <div class="avatar-main">
+            <img src="assets/avatar.png" alt="付宇航的头像">
+            <div class="avatar-scan"></div>
+          </div>
+          <div class="float-tag tag-1 mono">[ HTML / CSS ]</div>
+          <div class="float-tag tag-2 mono">[ JavaScript ]</div>
+          <div class="float-tag tag-3 mono">[ Git & Linux ]</div>
+          <div class="visual-coord mono">POS // X:48 Y:26</div>
+        </div>
+      </div>
+      <div class="scroll-hint">
+        <span class="mono">SCROLL_DOWN</span>
+        <div class="scroll-mouse"><span></span></div>
+      </div>
+    </section>
+
+    <!-- 数据条 -->
+    <div class="stats-bar">
+      <div class="stats-track"></div>
+      <div class="container stats-inner">
+        <div class="stat reveal">
+          <div class="stat-num mono"><span class="count" data-target="18">0</span><span class="unit">+</span></div>
+          <div class="stat-label mono">个月学习经验</div>
+        </div>
+        <div class="stat-line"></div>
+        <div class="stat reveal">
+          <div class="stat-num mono"><span class="count" data-target="12">0</span><span class="unit">+</span></div>
+          <div class="stat-label mono">个完成项目</div>
+        </div>
+        <div class="stat-line"></div>
+        <div class="stat reveal">
+          <div class="stat-num mono"><span class="count" data-target="5">0</span><span class="unit">+</span></div>
+          <div class="stat-label mono">项核心技能</div>
+        </div>
+        <div class="stat-line"></div>
+        <div class="stat reveal">
+          <div class="stat-num mono"><span class="count" data-target="100">0</span><span class="unit">%</span></div>
+          <div class="stat-label mono">热爱与投入</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 关于我 -->
+    <section id="about" class="section about-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-tag mono">[ 01 // ABOUT_ME ]</div>
+          <h2 class="section-title">关于<span class="neon">我</span></h2>
+          <div class="section-rule"><span></span></div>
+          <p class="section-subtitle mono">PROFILE_INFORMATION</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-text reveal">
+            <div class="about-quote"><span class="prompt mono">&gt;</span> 我相信好的工程实践，比单纯写出代码更重要</div>
+            <p>我是一名计算机科学与技术专业的在校学生，就读于四川传媒学院智慧广电学院。目前系统学习《开发工具与工程实践》课程，掌握了从代码编写、Git 版本管理到 Linux 服务器部署的完整流程。</p>
+            <p>我热衷于前端技术，喜欢把想法变成可以运行的网页。相比单纯实现功能，我更关注代码质量、协作效率与用户体验。</p>
+            <div class="about-tags mono">
+              <span># 持续学习</span><span># 注重细节</span><span># 工程思维</span><span># 团队协作</span>
+            </div>
+          </div>
+          <div class="about-card reveal">
+            <span class="panel-corner tl"></span><span class="panel-corner tr"></span>
+            <span class="panel-corner bl"></span><span class="panel-corner br"></span>
+            <div class="panel-head mono">
+              <span class="panel-dots"><i></i><i></i><i></i></span>
+              <span>info.data</span>
+              <span class="panel-head-right">SYS // READ</span>
+            </div>
+            <h3 class="about-card-title mono">// 基本信息</h3>
+            <div class="info-grid">
+              <div class="info-item">
+                <div class="info-icon">◈</div>
+                <div><span class="mono">NAME</span><strong>付宇航</strong></div>
+              </div>
+              <div class="info-item">
+                <div class="info-icon">◇</div>
+                <div><span class="mono">STUDENT_ID</span><strong>2026116040048</strong></div>
+              </div>
+              <div class="info-item">
+                <div class="info-icon">◉</div>
+                <div><span class="mono">MAJOR</span><strong>计算机科学与技术</strong></div>
+              </div>
+              <div class="info-item">
+                <div class="info-icon">◎</div>
+                <div><span class="mono">UNIVERSITY</span><strong>四川传媒学院</strong></div>
+              </div>
+              <div class="info-item">
+                <div class="info-icon">◐</div>
+                <div><span class="mono">SCHOOL</span><strong>智慧广电学院</strong></div>
+              </div>
+              <div class="info-item">
+                <div class="info-icon">◆</div>
+                <div><span class="mono">FOCUS</span><strong>Web 前端开发</strong></div>
+              </div>
+            </div>
+            <div class="panel-foot mono">STATUS: <span>ACTIVE</span> // 6 RECORDS LOADED</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 技能 -->
+    <section id="skills" class="section skills-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-tag mono">[ 02 // SKILL_MATRIX ]</div>
+          <h2 class="section-title">我的<span class="neon">技能</span></h2>
+          <div class="section-rule"><span></span></div>
+          <p class="section-subtitle mono">TECH_STACK & PROFICIENCY</p>
+        </div>
+        <div class="skills-grid">
+          <article class="skill-card reveal">
+            <span class="card-scan"></span>
+            <div class="skill-icon-wrap">
+              <div class="skill-icon mono">&lt;/&gt;</div>
+              <span class="skill-num mono">0x01</span>
+            </div>
+            <h3>前端基础</h3>
+            <p>掌握 HTML5、CSS3、JavaScript，能够独立完成响应式静态网站的开发与调试。</p>
+            <div class="skill-bars mono">
+              <div class="skill-bar-item"><span>HTML / CSS <b>90%</b></span><div class="bar"><i data-width="90%"></i></div></div>
+              <div class="skill-bar-item"><span>JavaScript <b>75%</b></span><div class="bar"><i data-width="75%"></i></div></div>
+            </div>
+          </article>
+          <article class="skill-card reveal">
+            <span class="card-scan"></span>
+            <div class="skill-icon-wrap">
+              <div class="skill-icon mono">⌥</div>
+              <span class="skill-num mono">0x02</span>
+            </div>
+            <h3>工程实践</h3>
+            <p>熟悉 Git 版本控制、GitHub / Gitee 协作流程，具备 Markdown 文档编写能力。</p>
+            <div class="skill-bars mono">
+              <div class="skill-bar-item"><span>Git / GitHub <b>85%</b></span><div class="bar"><i data-width="85%"></i></div></div>
+              <div class="skill-bar-item"><span>Markdown <b>80%</b></span><div class="bar"><i data-width="80%"></i></div></div>
+            </div>
+          </article>
+          <article class="skill-card reveal">
+            <span class="card-scan"></span>
+            <div class="skill-icon-wrap">
+              <div class="skill-icon mono">▤</div>
+              <span class="skill-num mono">0x03</span>
+            </div>
+            <h3>服务器部署</h3>
+            <p>掌握 Linux 基础命令、SSH 远程登录、Nginx 配置，完成网站从本地到云端的发布。</p>
+            <div class="skill-bars mono">
+              <div class="skill-bar-item"><span>Linux / SSH <b>70%</b></span><div class="bar"><i data-width="70%"></i></div></div>
+              <div class="skill-bar-item"><span>Nginx <b>65%</b></span><div class="bar"><i data-width="65%"></i></div></div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 经历 -->
+    <section id="experience" class="section experience-section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="section-tag mono">[ 03 // TIMELINE_LOG ]</div>
+          <h2 class="section-title">成长<span class="neon">经历</span></h2>
+          <div class="section-rule"><span></span></div>
+          <p class="section-subtitle mono">SYSTEM LOG // 2025 — 2026</p>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item reveal">
+            <div class="timeline-node"></div>
+            <div class="timeline-year mono">2026</div>
+            <div class="timeline-card">
+              <div class="timeline-tag mono">[ 课程实践 ]</div>
+              <h3>《开发工具与工程实践》</h3>
+              <p>系统学习 Git、Linux、Nginx 与云服务器部署，完成个人网站从开发、版本管理到上线的完整工程流程。</p>
+            </div>
+          </div>
+          <div class="timeline-item reveal">
+            <div class="timeline-node"></div>
+            <div class="timeline-year mono">2025</div>
+            <div class="timeline-card">
+              <div class="timeline-tag mono">[ 技能入门 ]</div>
+              <h3>Web 前端学习</h3>
+              <p>系统学习 HTML、CSS、JavaScript 基础，完成多个静态页面练习项目，建立起对前端开发的兴趣。</p>
+            </div>
+          </div>
+          <div class="timeline-item reveal">
+            <div class="timeline-node"></div>
+            <div class="timeline-year mono">NOW</div>
+            <div class="timeline-card">
+              <div class="timeline-tag mono">[ 持续进行 ]</div>
+              <h3>不断探索中</h3>
+              <p>完善个人作品集，探索更多 Web 工程实践，持续提升代码质量与工程能力。</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 联系 -->
+    <section id="contact" class="section contact-section">
+      <div class="container">
+        <div class="contact-card reveal">
+          <span class="panel-corner tl"></span><span class="panel-corner tr"></span>
+          <span class="panel-corner bl"></span><span class="panel-corner br"></span>
+          <div class="contact-glow"></div>
+          <div class="section-tag mono">[ 04 // CONTACT ]</div>
+          <h2 class="section-title">保持<span class="neon">联系</span></h2>
+          <p class="mono">&gt; 等待你的信号 // 欢迎交流学习与合作</p>
+          <div class="contact-links">
+            <a class="contact-link" href="mailto:fuyuhang@example.com">
+              <span class="contact-icon">✉</span>
+              <span class="contact-info"><small class="mono">EMAIL_ADDR</small><strong>fuyuhang@example.com</strong></span>
+              <span class="contact-arrow mono">↗</span>
+            </a>
+            <a class="contact-link" href="https://github.com/fuyuhang" target="_blank" rel="noopener">
+              <span class="contact-icon">⌘</span>
+              <span class="contact-info"><small class="mono">GITHUB_REPO</small><strong>github.com/fuyuhang</strong></span>
+              <span class="contact-arrow mono">↗</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-logo mono">▣ FU<span>.</span>YUHANG <span class="footer-vers">/ SYS_v2.0</span></div>
+      <p class="mono">© 2026 付宇航 · STUDENT_ID: 2026116040048</p>
+      <p class="footer-note mono">// END OF TRANSMISSION — 用好奇心驱动，持续学习</p>
+    </div>
+  </footer>
+
+  <!-- 回到顶部 -->
+  <button class="back-top" id="backTop" aria-label="回到顶部">↑</button>
+
+  <script src="assets/script.js"></script>
+</body>
+</html>
