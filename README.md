@@ -56,7 +56,7 @@ python -m http.server 8080
 
 ## 部署说明
 
-以下以 Ubuntu 22.04 + Nginx 为例，站点根目录为 `/var/www/mywebsite`。
+以下以 Ubuntu 22.04 + Nginx 为例，站点根目录为 `/var/www/html`。
 
 ```bash
 # 1. 安装并启动 Nginx
@@ -66,8 +66,8 @@ sudo systemctl start nginx
 sudo systemctl enable nginx
 
 # 2. 克隆仓库到站点目录
-sudo rm -rf /var/www/mywebsite
-sudo git clone <你的仓库地址> /var/www/mywebsite
+sudo rm -rf /var/www/html
+sudo git clone https://github.com/Dyney-code/fuyuhang-website.git /var/www/html
 
 # 3. 配置 Nginx
 sudo nano /etc/nginx/sites-available/mywebsite
@@ -79,7 +79,7 @@ sudo nano /etc/nginx/sites-available/mywebsite
 server {
     listen 80 default_server;
     server_name _;
-    root /var/www/mywebsite;
+    root /var/www/html;
     index index.html;
 
     location / {
@@ -104,7 +104,7 @@ git commit -m "更新网站内容"
 git push
 
 # 服务器
-cd /var/www/mywebsite
+cd /var/www/html
 sudo git pull
 ```
 
